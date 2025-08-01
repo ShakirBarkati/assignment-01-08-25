@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen">
+    <!-- Header Start -->
+    <header class="text-gray-600 body-font">
+      <div
+        class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center"
+      >
+        <a
+        href="../index.html"
+          class="flex title-font font-medium items-center text-gray-900 mb-4 md:mb-0"
+        >
+          <span class="ml-3 text-xl">Assignments 01-08-2025</span>
+        </a>
+        <nav
+          class="md:mr-auto md:ml-4 md:py-1 md:pl-4 md:border-l md:border-gray-400 flex flex-wrap items-center text-base justify-center"
+        >
+          <a href="form.html" class="mr-5 hover:text-gray-900">Form</a>
+          <a href="calculator.html" class="mr-5 hover:text-gray-900"
+            >Calculator</a
+          >
+          <a class="mr-5 hover:text-gray-900">Third Link</a>
+          <a class="mr-5 hover:text-gray-900">Fourth Link</a>
+        </nav>
+      </div>
+    </header>
+    <!-- Header End -->
+
+    <!-- Calculator Start -->
+    <div
+      class="bg-gray-800 mt-16 mx-auto overflow-hidden rounded-2xl shadow-xl w-80"
+    >
+      <!-- Display -->
+      <div class="p-4 bg-gray-900 text-right">
+        <div id="operation-display" class="text-gray-400 text-sm h-6"></div>
+        <div id="result-display" class="text-white text-4xl font-semibold mt-2">
+          0
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="grid grid-cols-4 gap-1 p-2">
+        <!-- Row 1 -->
+        <button
+          id="clear-btn"
+          data-oper="clear"
+          class="bg-gray-700 hover:bg-gray-600 text-gray-200 text-xl font-medium p-4 rounded-lg transition"
+        >
+          AC
+        </button>
+        <button
+          id="sign-toggle-btn"
+          data-oper="sign"
+          class="bg-gray-700 hover:bg-gray-600 text-gray-200 text-xl font-medium p-4 rounded-lg transition"
+        >
+          +/-
+        </button>
+        <button
+          id="percentage-btn"
+          data-oper="percentage"
+          class="bg-gray-700 hover:bg-gray-600 text-gray-200 text-xl font-medium p-4 rounded-lg transition"
+        >
+          %
+        </button>
+        <button
+          id="divide-btn"
+          data-oper="divide"
+          class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          ÷
+        </button>
+
+        <!-- Row 2 -->
+        <button
+          id="seven-btn"
+          data-num="7"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          7
+        </button>
+        <button
+          id="eight-btn"
+          data-num="8"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          8
+        </button>
+        <button
+          id="nine-btn"
+          data-num="9"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          9
+        </button>
+        <button
+          id="multiply-btn"
+          data-oper="multiply"
+          class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          ×
+        </button>
+
+        <!-- Row 3 -->
+        <button
+          id="four-btn"
+          data-num="4"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          4
+        </button>
+        <button
+          id="five-btn"
+          data-num="5"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          5
+        </button>
+        <button
+          id="six-btn"
+          data-num="6"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          6
+        </button>
+        <button
+          id="subtract-btn"
+          data-oper="subtract"
+          class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          -
+        </button>
+
+        <!-- Row 4 -->
+        <button
+          id="one-btn"
+          data-num="1"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          1
+        </button>
+        <button
+          id="two-btn"
+          data-num="2"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          2
+        </button>
+        <button
+          id="three-btn"
+          data-num="3"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          3
+        </button>
+        <button
+          id="add-btn"
+          data-oper="add"
+          class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          +
+        </button>
+
+        <!-- Row 5 -->
+        <button
+          id="zero-btn"
+          data-num="0"
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg col-span-2"
+        >
+          0
+        </button>
+        <button
+          id="decimal-btn"
+          data-num="."
+          class="bg-gray-600 hover:bg-gray-500 text-white text-xl font-medium p-4 rounded-lg"
+        >
+          .
+        </button>
+        <button
+          id="equals-btn"
+          data-oper="equals"
+          class="bg-orange-500 hover:bg-orange-600 text-white text-xl font-medium p-4 rounded-lg transition"
+        >
+          =
+        </button>
+      </div>
+    </div>
+    <!-- Calculator End -->
+  </body>
+  <script src="../js/calculator.js"></script>
+</html>
